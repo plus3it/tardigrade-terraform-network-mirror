@@ -8,7 +8,7 @@ The Terraform providers and current versions are tracked within [`versions.tf`][
 tracked either within [`Dockerfile.tools`][2] or [`dependabot_hack.yml`][3]. An automated process utilizing Dependabot, Mergify, and GitHub Actions
 will update the versions as they become available and append the new files to the mirror. A limited number of older versions will be maintained
 in the mirror but will be removed after a period of time. New providers or tools can be added to the project by submitting a PR updating any of
-previously mentioned files. New releases for this project will track the Terraform core version. As new versions of Terraform are incorporated, a corresponding release of this project will be created.
+previously mentioned files. A push to `main` that changes `Dockerfile.tools`, `.github/workflows/dependabot_hack.yml`, or `providers/versions.tf` creates a release tagged `release/<commit sha>`. Publishing the release runs the build workflow.
 
 # How to use project or mirror
 
