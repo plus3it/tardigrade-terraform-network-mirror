@@ -1,5 +1,6 @@
 # This Dockerfile is used to let Dependabot manage pinned versions of tools that
-# will be installed using the target `make install`
+# will be downloaded by the targets `make terraform/download` and `make packer/download`,
+# which read the versions from this file
 
 # Keep these sorted alphabetically, separated by an empty line
 
