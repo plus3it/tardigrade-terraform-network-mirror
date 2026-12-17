@@ -1,14 +1,14 @@
 # tardigrade-terraform-network-mirror
 
 Manages a [`cloudarmor.io`][0] site that can be used as a [`Terraform network mirror`][1] for installing a limited set of Terraform providers
-and Terraform-associated tools. The site can be used directly or replicated into a disconnected network to serve as a Terrform
+and Terraform-associated tools. The site can be used directly or replicated into a disconnected network to serve as a Terraform
 network mirror.
 
 The Terraform providers and current versions are tracked within [`versions.tf`][4]. The available tools and current versions are
 tracked either within [`Dockerfile.tools`][2] or [`dependabot_hack.yml`][3]. An automated process utilizing Dependabot, Mergify, and GitHub Actions
-will update the versions as they become available and append the new files to the mirror.  A limited number of older versions will be maintained
-in the mirror but will be removed after a period of time.  New providers or tools can be added to the project by submitting a PR updating any of
-previously mentioned files.  New releases for this project will track the Terraform core version.  As new versions of Terraform are incorporated, a corresponding release of this project will be created.
+will update the versions as they become available and append the new files to the mirror. A limited number of older versions will be maintained
+in the mirror but will be removed after a period of time. New providers or tools can be added to the project by submitting a PR updating any of
+previously mentioned files. New releases for this project will track the Terraform core version. As new versions of Terraform are incorporated, a corresponding release of this project will be created.
 
 # How to use project or mirror
 
@@ -31,7 +31,7 @@ provider_installation {
 The mirror can be copied as-is onto a local system. The `provider_installation` block in the Terraform CLI Configuration file needs to be updated
 to use `filesystem_mirror` with the path to where the mirror was copied.
 
-Another option is to create an internal static website using the mirror, use the `network_mirror`` option with a url to the static website.
+Another option is to create an internal static website using the mirror, use the `network_mirror` option with a url to the static website.
 
 Please see [`Provider Installation`][8] for additional information.
 
@@ -47,15 +47,14 @@ terraform providers mirror -platform=linux_amd64 ./mirror/
 ```
 
 To add additional providers, provider versions, or platforms, simply update `versions.tf` and re-run the above command with the desired
-platform using the same mirror path.  Using the same mirror path will allow Terraform to properly update the mirror json files to properly track multple provider versions.
+platform using the same mirror path.  Using the same mirror path will allow Terraform to properly update the mirror json files to properly track multiple provider versions.
 
 
 [0]: https://hashicorp-mirror.cloudarmor.io/list.html
 [1]: https://developer.hashicorp.com/terraform/internals/provider-network-mirror-protocol
-[2]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/tf-mirror/Dockerfile.tools
-[3]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/tf-mirror/.github/workflows/dependabot_hack.yml
-[4]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/tf-mirror/providers/versions.tf
+[2]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/main/Dockerfile.tools
+[3]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/main/.github/workflows/dependabot_hack.yml
+[4]: https://github.com/plus3it/tardigrade-terraform-network-mirror/blob/main/providers/versions.tf
 [5]: https://hashicorp-mirror.cloudarmor.io/repo/terraform-registry/
 [6]: https://developer.hashicorp.com/terraform/cli/config/config-file
 [8]: https://developer.hashicorp.com/terraform/cli/config/config-file#provider-installation
-[9]: https://developer.hashicorp.com/terraform/cli/config/config-file#filesystem_mirror
